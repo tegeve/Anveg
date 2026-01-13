@@ -1,0 +1,21 @@
+{% load static %}
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}Portal • Anveg{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'dist/app.css' %}">
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100">
+  <div class="mx-auto max-w-6xl px-4 py-8">
+    <div class="flex items-center justify-between">
+      <a class="text-slate-200 hover:text-cyan-300" href="/">← Site</a>
+      <div class="text-sm text-slate-400">Portal intern</div>
+    </div>
+    <div class="mt-6">
+      {% block content %}{% endblock %}
+    </div>
+  </div>
+</body>
+</html>

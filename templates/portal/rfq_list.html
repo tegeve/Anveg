@@ -1,0 +1,106 @@
+{% extends "portal/base.html" %}
+{% block title %}RFQ Inbox • Portal{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto">
+  <div class="rounded-3xl border border-slate-800/70 bg-slate-900/30 p-6">
+    <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
+      <div>
+        <h1 class="text-2xl font-semibold">RFQ Inbox</h1>
+        <p class="mt-1 text-slate-400 text-sm">Cereri de ofertă primite (staff/admin).</p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-2 sm:items-center">
+        <a href="{% url 'portal_rfq_export_excel' %}?q={{ q|urlencode }}&status={{ status|urlencode }}&start={{ start|urlencode }}&end={{ end|urlencode }}"
+           class="inline-flex justify-center rounded-xl border border-slate-700/70 bg-slate-950/40 px-4 py-2 hover:bg-slate-900/60 text-sm">
+          Export Excel
+        </a>
+      </div>
+    </div>
+
+    <form method="get" class="mt-6 grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+      <div class="md:col-span-5">
+        <label class="text-xs text-slate-400">Căutare</label>
+        <input name="q" value="{{ q }}" placeholder="Companie / contact / email / telefon..."
+          class="mt-1 w-full rounded-xl border border-slate-700/70 bg-slate-950/40 px-4 py-2 outline-none focus:border-cyan-400/60">
+      </div>
+
+      <div class="md:col-span-3">
+        <label class="text-xs text-slate-400">Status</label>
+        <select name="status"
+          class="mt-1 w-full rounded-xl border border-slate-700/70 bg-slate-950/40 px-4 py-2 outline-none focus:border-cyan-400/60">
+          <option value="">Toate statusurile</option>
+          {% for val,label in status_choices %}
+            <option value="{{ val }}" {% if status == val %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="md:col-span-2">
+        <label class="text-xs text-slate-400">De la</label>
+        <input type="date" name="start" value="{{ start }}"
+          class="mt-1 w-full rounded-xl border border-slate-700/70 bg-slate-950/40 px-4 py-2 outline-none focus:border-cyan-400/60">
+      </div>
+
+      <div class="md:col-span-2">
+        <label class="text-xs text-slate-400">Până la</label>
+        <input type="date" name="end" value="{{ end }}"
+          class="mt-1 w-full rounded-xl border border-slate-700/70 bg-slate-950/40 px-4 py-2 outline-none focus:border-cyan-400/60">
+      </div>
+
+      <div class="md:col-span-12 flex flex-col sm:flex-row gap-2 sm:items-center sm:justify-end">
+        <button class="rounded-xl bg-cyan-400 px-5 py-2.5 font-medium text-slate-950 hover:opacity-90">
+          Filtrează
+        </button>
+        <a href="{% url 'portal_rfq_list' %}"
+           class="rounded-xl border border-slate-700/70 bg-slate-950/40 px-5 py-2.5 hover:bg-slate-900/60 text-sm text-center">
+          Reset
+        </a>
+      </div>
+    </form>
+
+    <div class="mt-6 overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead class="text-slate-400">
+          <tr class="border-b border-slate-800/70">
+            <th class="py-3 text-left whitespace-nowrap">Data</th>
+            <th class="py-3 text-left">Companie</th>
+            <th class="py-3 text-left">Contact</th>
+            <th class="py-3 text-left">Industrie</th>
+            <th class="py-3 text-left">Serviciu</th>
+            <th class="py-3 text-left whitespace-nowrap">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in rfqs %}
+            <tr class="border-b border-slate-900/60 hover:bg-slate-950/30">
+              <td class="py-3 text-slate-400 whitespace-nowrap">{{ r.created_at|date:"Y-m-d H:i" }}</td>
+              <td class="py-3">
+                <a class="text-slate-200 hover:text-cyan-300 font-medium" href="{% url 'portal_rfq_detail' r.pk %}">
+                  {{ r.company }}
+                </a>
+              </td>
+              <td class="py-3 text-slate-300">
+                {{ r.contact_name }}
+                <div class="text-xs text-slate-500">{{ r.email }}</div>
+              </td>
+              <td class="py-3 text-slate-300">{{ r.industry }}</td>
+              <td class="py-3 text-slate-300">{{ r.service }}</td>
+              <td class="py-3">
+                <span class="inline-flex items-center rounded-full border border-slate-700/70 bg-slate-950/40 px-3 py-1 text-xs text-slate-200">
+                  {{ r.get_status_display }}
+                </span>
+              </td>
+            </tr>
+          {% empty %}
+            <tr>
+              <td colspan="6" class="py-10 text-center text-slate-400">Nu există RFQ-uri pentru filtrele selectate.</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

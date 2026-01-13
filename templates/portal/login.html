@@ -1,0 +1,37 @@
+{% extends "portal/base.html" %}
+{% block title %}Login • Portal{% endblock %}
+
+{% block content %}
+<div class="max-w-md mx-auto rounded-3xl border border-slate-800/70 bg-slate-900/30 p-6">
+  <div class="text-sm text-cyan-300/90 tracking-widest uppercase">Anveg Portal</div>
+  <h1 class="mt-2 text-2xl font-semibold">Autentificare</h1>
+
+  {% if error %}
+    <div class="mt-4 rounded-2xl border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-200">
+      {{ error }}
+    </div>
+  {% endif %}
+
+  <form method="post" class="mt-6 space-y-4">
+    {% csrf_token %}
+
+    <div>
+      <label class="text-sm text-slate-300">Username</label>
+      <input name="username" required
+        class="mt-1 w-full rounded-xl border border-slate-700/70 bg-slate-950/40 px-4 py-3 outline-none focus:border-cyan-400/60"
+        placeholder="ex: anveg.admin" />
+    </div>
+
+    <div>
+      <label class="text-sm text-slate-300">Parolă</label>
+      <input type="password" name="password" required
+        class="mt-1 w-full rounded-xl border border-slate-700/70 bg-slate-950/40 px-4 py-3 outline-none focus:border-cyan-400/60"
+        placeholder="••••••••" />
+    </div>
+
+    <button class="w-full rounded-xl bg-cyan-400 py-3 font-medium text-slate-950 hover:opacity-90">
+      Intră în portal
+    </button>
+  </form>
+</div>
+{% endblock %}

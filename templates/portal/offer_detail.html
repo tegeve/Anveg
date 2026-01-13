@@ -1,0 +1,271 @@
+{% extends "portal/base.html" %}
+{% block title %}{{ offer.number }} • Ofertă{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto">
+  <form method="post" class="rounded-3xl border border-slate-800/70 bg-slate-900/30 p-6">
+    {% csrf_token %}
+
+    <!-- Header -->
+    <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+      <div class="min-w-0">
+        <div class="text-sm text-slate-400">Ofertă</div>
+        <h1 class="mt-1 text-2xl md:text-3xl font-semibold break-words">{{ offer.number }}</h1>
+
+        <div class="mt-2 flex flex-wrap gap-2">
+          <span class="inline-flex items-center rounded-full border border-slate-700/70 bg-slate-950/40 px-3 py-1 text-xs text-slate-200">
+            Status: {{ offer.get_status_display }}
+          </span>
+          <span class="inline-flex items-center rounded-full border border-slate-700/70 bg-slate-950/40 px-3 py-1 text-xs text-slate-200">
+            Creată: {{ offer.created_at|date:"Y-m-d H:i" }}
+          </span>
+          {% if offer.rfq %}
+            <span class="inline-flex items-center rounded-full border border-slate-700/70 bg-slate-950/40 px-3 py-1 text-xs text-slate-200">
+              RFQ: #{{ offer.rfq.id }}
+            </span>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="shrink-0 flex flex-col sm:flex-row gap-2">
+        <a href="{% if offer.rfq %}{% url 'portal_rfq_detail' offer.rfq.pk %}{% else %}{% url 'portal_rfq_list' %}{% endif %}"
+           class="px-4 py-2 rounded-xl border border-slate-700/70 bg-slate-950/40 hover:bg-slate-900/60 text-sm text-center">
+          ← Înapoi
+        </a>
+
+        <a href="{% url 'portal_offer_pdf' offer.pk %}"
+           class="px-4 py-2 rounded-xl border border-slate-700/70 bg-slate-950/40 hover:bg-slate-900/60 text-sm text-center">
+          Export PDF
+        </a>
+
+        <button class="px-4 py-2 rounded-xl bg-cyan-400 text-slate-950 font-medium hover:opacity-90">
+          Salvează
+        </button>
+      </div>
+    </div>
+
+    <!-- Top info -->
+    <div class="mt-6 grid lg:grid-cols-12 gap-4 text-sm">
+      <div class="lg:col-span-7 rounded-2xl border border-slate-800/70 bg-slate-950/40 p-4">
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <div class="text-xs text-slate-400">Titlu</div>
+            {{ form.title.as_widget|safe }}
+          </div>
+          <div>
+            <div class="text-xs text-slate-400">Status</div>
+            {{ form.status.as_widget|safe }}
+          </div>
+          <div>
+            <div class="text-xs text-slate-400">Companie</div>
+            {{ form.customer_company.as_widget|safe }}
+          </div>
+          <div>
+            <div class="text-xs text-slate-400">Contact</div>
+            {{ form.customer_contact.as_widget|safe }}
+          </div>
+          <div>
+            <div class="text-xs text-slate-400">Email</div>
+            {{ form.customer_email.as_widget|safe }}
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <div class="text-xs text-slate-400">Monedă</div>
+              {{ form.currency.as_widget|safe }}
+            </div>
+            <div>
+              <div class="text-xs text-slate-400">TVA (%)</div>
+              {{ form.vat_rate.as_widget|safe }}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Totals panel -->
+      <div class="lg:col-span-5 rounded-2xl border border-slate-800/70 bg-gradient-to-b from-slate-950/50 to-slate-950/20 p-4">
+        <div class="text-xs text-slate-400">Sumar (calcul automat)</div>
+
+        <div class="mt-3 space-y-2 text-sm">
+          <div class="flex items-center justify-between">
+            <div class="text-slate-400">Subtotal</div>
+            <div class="text-slate-200 font-semibold">
+              {{ offer.subtotal }} {{ offer.currency }}
+            </div>
+          </div>
+          <div class="flex items-center justify-between">
+            <div class="text-slate-400">TVA ({{ offer.vat_rate }}%)</div>
+            <div class="text-slate-200 font-semibold">
+              {{ offer.vat_amount }} {{ offer.currency }}
+            </div>
+          </div>
+          <div class="h-px bg-slate-800/80 my-2"></div>
+          <div class="flex items-center justify-between">
+            <div class="text-slate-200 font-semibold">Total</div>
+            <div class="text-cyan-300 font-semibold text-lg">
+              {{ offer.total }} {{ offer.currency }}
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-3 text-xs text-slate-500">
+          Totalul se recalculează la salvare (server-side, sigur).
+        </div>
+      </div>
+    </div>
+
+    <!-- Commercial terms -->
+    <div class="mt-4 grid lg:grid-cols-3 gap-4 text-sm">
+      <div class="rounded-2xl border border-slate-800/70 bg-slate-950/40 p-4">
+        <div class="text-xs text-slate-400">Timeline</div>
+        {{ form.timeline.as_widget|safe }}
+      </div>
+      <div class="rounded-2xl border border-slate-800/70 bg-slate-950/40 p-4">
+        <div class="text-xs text-slate-400">Garanție</div>
+        {{ form.warranty.as_widget|safe }}
+      </div>
+      <div class="rounded-2xl border border-slate-800/70 bg-slate-950/40 p-4">
+        <div class="text-xs text-slate-400">Termeni de plată</div>
+        {{ form.payment_terms.as_widget|safe }}
+      </div>
+    </div>
+
+    <!-- Lines -->
+    <div class="mt-6 rounded-3xl border border-slate-800/70 bg-slate-950/30 p-5">
+      <div class="flex items-center justify-between gap-4">
+        <h2 class="text-base font-semibold">Linii ofertă</h2>
+        <button id="addLineBtn" type="button"
+          class="rounded-xl border border-slate-700/70 bg-slate-900/40 px-4 py-2 hover:bg-slate-900/60 text-sm">
+          + Adaugă linie
+        </button>
+      </div>
+
+      {{ formset.management_form }}
+
+      <div class="mt-4 overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead class="text-slate-400">
+            <tr class="border-b border-slate-800/70">
+              <th class="py-3 text-left w-16">#</th>
+              <th class="py-3 text-left min-w-[240px]">Titlu</th>
+              <th class="py-3 text-left min-w-[240px]">Descriere</th>
+              <th class="py-3 text-left w-28">Cant.</th>
+              <th class="py-3 text-left w-24">UM</th>
+              <th class="py-3 text-left w-36">Preț unitar</th>
+              <th class="py-3 text-left w-28">Șterge</th>
+            </tr>
+          </thead>
+          <tbody id="linesTbody">
+            {% for f in formset %}
+              <tr class="border-b border-slate-900/60 align-top form-row">
+                <td class="py-3 pr-3">
+                  {{ f.position }}
+                  {{ f.id }}
+                </td>
+                <td class="py-3 pr-3">{{ f.title }}</td>
+                <td class="py-3 pr-3">{{ f.description }}</td>
+                <td class="py-3 pr-3">{{ f.quantity }}</td>
+                <td class="py-3 pr-3">{{ f.unit }}</td>
+                <td class="py-3 pr-3">{{ f.unit_price }}</td>
+                <td class="py-3">
+                  <div class="mt-1 text-xs text-slate-400">Delete</div>
+                  {{ f.DELETE }}
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Empty form template (hidden) -->
+      <template id="emptyFormTpl">
+        <tr class="border-b border-slate-900/60 align-top form-row">
+          <td class="py-3 pr-3">
+            __POSITION__
+            __ID__
+          </td>
+          <td class="py-3 pr-3">__TITLE__</td>
+          <td class="py-3 pr-3">__DESCRIPTION__</td>
+          <td class="py-3 pr-3">__QUANTITY__</td>
+          <td class="py-3 pr-3">__UNIT__</td>
+          <td class="py-3 pr-3">__UNIT_PRICE__</td>
+          <td class="py-3">
+            <div class="mt-1 text-xs text-slate-400">Delete</div>
+            __DELETE__
+          </td>
+        </tr>
+      </template>
+
+      <div class="mt-4 text-xs text-slate-500">
+        Tip: setează <b>position</b> 1..N pentru ordinea în PDF.
+      </div>
+    </div>
+
+    <!-- Scope / assumptions -->
+    <div class="mt-4 grid lg:grid-cols-3 gap-4 text-sm">
+      <div class="lg:col-span-2 rounded-2xl border border-slate-800/70 bg-slate-950/40 p-4">
+        <div class="text-xs text-slate-400">Scope / Descriere</div>
+        {{ form.scope }}
+      </div>
+      <div class="rounded-2xl border border-slate-800/70 bg-slate-950/40 p-4">
+        <div class="text-xs text-slate-400">Presupuneri</div>
+        {{ form.assumptions }}
+      </div>
+    </div>
+  </form>
+</div>
+
+<script>
+(function(){
+  // Tailwind-ish inputs: adaugă clase pe toate input/select/textarea din form
+  document.querySelectorAll("input, select, textarea").forEach(el => {
+    if (el.type === "checkbox") return;
+    el.classList.add("mt-1","w-full","rounded-xl","border","border-slate-700/70","bg-slate-950/40","px-4","py-2","outline-none");
+    el.classList.add("focus:border-cyan-400/60");
+  });
+
+  // Inline formset add row
+  const addBtn = document.getElementById("addLineBtn");
+  const tbody = document.getElementById("linesTbody");
+  const tpl = document.getElementById("emptyFormTpl");
+  const totalForms = document.getElementById("id_offerline_set-TOTAL_FORMS"); // default prefix: offerline_set
+
+  if (!addBtn || !tbody || !tpl || !totalForms) return;
+
+  addBtn.addEventListener("click", () => {
+    const idx = parseInt(totalForms.value, 10);
+
+    // construim HTML folosind empty_form din Django (cel mai sigur):
+    // ca să funcționeze corect prefixul, presupunem prefixul default: offerline_set
+    // Dacă prefixul tău diferă, spune-mi și îl ajustez.
+    const empty = `{{ formset.empty_form.as_table|escapejs }}`;
+
+    // empty_form.as_table este greu de montat în tbody; folosim metoda simplă:
+    // clonăm ultimul rând și înlocuim indexul. Dacă nu există rând, construim din empty_form.
+    const lastRow = tbody.querySelector("tr.form-row:last-child");
+    let newRow;
+
+    if (lastRow) {
+      newRow = lastRow.cloneNode(true);
+      newRow.querySelectorAll("input, textarea, select").forEach(inp => {
+        // update name/id index
+        if (inp.name) inp.name = inp.name.replace(/-(\d+)-/g, `-${idx}-`);
+        if (inp.id) inp.id = inp.id.replace(/-(\d+)-/g, `-${idx}-`);
+        // reset values
+        if (inp.type === "checkbox") inp.checked = false;
+        else inp.value = "";
+      });
+      // set position default = idx+1 if exists
+      const pos = newRow.querySelector(`input[name="offerline_set-${idx}-position"]`);
+      if (pos) pos.value = idx + 1;
+    } else {
+      // fallback: dacă nu există rânduri, trebuie creat unul manual.
+      // Cel mai simplu: adaugă o linie inițială în DB sau lasă extra=1 (ai deja).
+      return;
+    }
+
+    tbody.appendChild(newRow);
+    totalForms.value = idx + 1;
+  });
+})();
+</script>
+{% endblock %}

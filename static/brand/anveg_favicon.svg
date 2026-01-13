@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="ANVEG Automation favicon">
+  <defs>
+    <linearGradient id="gGear" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4a4a4a"/>
+      <stop offset="0.55" stop-color="#bdbdbd"/>
+      <stop offset="1" stop-color="#2d2d2d"/>
+    </linearGradient>
+    <linearGradient id="gBlue" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0a2c78"/>
+      <stop offset="0.55" stop-color="#0aa7ff"/>
+      <stop offset="1" stop-color="#0048b3"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="1" stdDeviation="1.2" flood-color="#000" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <!-- Gear (12 teeth) -->
+  <g transform="translate(32 32)" filter="url(#softShadow)">
+    <!-- teeth -->
+    <g fill="url(#gGear)">
+      <rect x="-3.2" y="-30" width="6.4" height="9.5" rx="1.2"/>
+      <rect x="-3.2" y="-30" width="6.4" height="9.5" rx="1.2" transform="rotate(30)"/>
+      <rect x="-3.2" y="-30" width="6.4" height="9.5" rx="1.2" transform="rotate(60)"/>
+      <rect x="-3.2" y="-30" width="6.4" height="9.5" rx="1.2" transform="rotate(90)"/>
+      <rect x="-3.2" y="-30" width="6.4" height="9.5" rx="1.2" transform="rotate(120)"/>
+      <rect x="-3.2" y="-30" width="6.4" height="9.5" rx="1.2" transform="rotate(150)"/>
+      <rect x="-3.2" y="-30" width="6.4" height="9.5" rx="1.2" transform="rotate(180)"/>
+      <rect x="-3.2" y="-30" width="6.4" height="9.5" rx="1.2" transform="rotate(210)"/>
+      <rect x="-3.2" y="-30" width="6.4" height="9.5" rx="1.2" transform="rotate(240)"/>
+      <rect x="-3.2" y="-30" width="6.4" height="9.5" rx="1.2" transform="rotate(270)"/>
+      <rect x="-3.2" y="-30" width="6.4" height="9.5" rx="1.2" transform="rotate(300)"/>
+      <rect x="-3.2" y="-30" width="6.4" height="9.5" rx="1.2" transform="rotate(330)"/>
+    </g>
+
+    <!-- outer ring -->
+    <circle r="22" fill="url(#gGear)"/>
+    <circle r="18" fill="#ffffff" opacity="0.92"/>
+    <circle r="16.2" fill="#ffffff"/>
+
+    <!-- swoosh -->
+    <path d="M -26 4
+             C -6 -8, 10 -10, 28 -2
+             C 9 2, -8 10, -24 14
+             C -20 10, -20 7, -26 4 Z"
+          fill="url(#gBlue)" opacity="0.95"/>
+
+    <!-- circuit nodes -->
+    <g fill="url(#gBlue)">
+      <circle cx="24" cy="-3" r="2.4"/>
+      <circle cx="28" cy="-1" r="2.4"/>
+      <circle cx="31.5" cy="1.5" r="2.4"/>
+    </g>
+  </g>
+</svg>

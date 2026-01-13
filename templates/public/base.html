@@ -1,0 +1,73 @@
+{% load static %}
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}Anveg Automation{% endblock %}</title>
+  {% load static %}
+
+<link rel="icon" type="image/svg+xml" href="{% static 'brand/anveg_favicon.svg' %}">
+<link rel="icon" type="image/png" sizes="32x32" href="{% static 'brand/anveg_favicon_32x32.png' %}">
+<link rel="icon" type="image/png" sizes="16x16" href="{% static 'brand/anveg_favicon_16x16.png' %}">
+
+<link rel="apple-touch-icon" sizes="180x180" href="{% static 'brand/anveg_favicon_180x180.png' %}">
+<link rel="manifest" href="{% static 'brand/site.webmanifest' %}">
+
+  <link rel="stylesheet" href="{% static 'dist/app.css' %}">
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100">
+  <header class="sticky top-0 z-50 border-b border-slate-800/60 bg-slate-950/70 backdrop-blur">
+    <div class="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-3">
+        <img src="{% static 'brand/anveg_favicon.svg' %}"
+     alt="Anveg Automation"
+     class="h-9 w-9">
+
+        <div>
+          <div class="font-semibold tracking-wide">Anveg Automation</div>
+          <div class="text-xs text-slate-400">Industrial automation • quest for optimization</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm text-slate-300">
+        <a href="#" class="hover:text-cyan-300">Servicii</a>
+        <a href="#" class="hover:text-cyan-300">Industrii</a>
+        <a href="#" class="hover:text-cyan-300">Blog</a>
+        <a href="#" class="hover:text-cyan-300">Cariere</a>
+        <a href="#" class="hover:text-cyan-300">Contact</a>
+        <a href="/portal/" class="px-4 py-2 rounded-xl bg-cyan-400/10 border border-cyan-400/30 text-cyan-200 hover:bg-cyan-400/15">
+          Portal
+        </a>
+      </nav>
+    </div>
+  </header>
+  <nav class="mt-6 flex flex-wrap gap-2 text-sm">
+    <a href="{% url 'portal_dashboard' %}"
+       class="px-4 py-2 rounded-xl border border-slate-800/70 bg-slate-900/30 hover:bg-slate-900/50">
+      Dashboard
+    </a>
+    <a href="{% url 'portal_rfq_list' %}"
+       class="px-4 py-2 rounded-xl border border-slate-800/70 bg-slate-900/30 hover:bg-slate-900/50">
+      RFQ Inbox
+    </a>
+  </nav>
+
+  <main class="mx-auto max-w-6xl px-4 py-10">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="border-t border-slate-800/60">
+    <div class="mx-auto max-w-6xl px-4 py-10 text-sm text-slate-400 flex flex-col md:flex-row gap-6 justify-between">
+      <div>
+        <div class="text-slate-200 font-semibold">Anveg Automation</div>
+        <div class="mt-2 max-w-md">Automatizări industriale, mentenanță, retrofit și optimizare procese.</div>
+      </div>
+      <div class="flex gap-6">
+        <a href="#" class="hover:text-cyan-300">GDPR</a>
+        <a href="#" class="hover:text-cyan-300">Termeni</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

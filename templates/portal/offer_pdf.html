@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <title>{{ offer.number }}</title>
+  <style>
+    @page { size: A4; margin: 18mm; }
+    body { font-family: Arial, sans-serif; color: #0b1220; font-size: 12px; }
+    .header { display: flex; justify-content: space-between; align-items: flex-start; }
+    .brand { font-size: 14px; font-weight: 700; }
+    .muted { color: #4b5563; }
+    .card { border: 1px solid #e5e7eb; border-radius: 10px; padding: 12px; margin-top: 12px; }
+    h1 { font-size: 18px; margin: 0; }
+    h2 { font-size: 13px; margin: 0 0 6px 0; }
+    .row { display: flex; gap: 12px; }
+    .col { flex: 1; }
+    .badge { display: inline-block; padding: 4px 8px; border-radius: 999px; background: #eef2ff; color: #1e3a8a; font-weight: 700; font-size: 11px; }
+    .table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    .table th, .table td { border-bottom: 1px solid #e5e7eb; padding: 8px 6px; text-align: left; vertical-align: top; }
+    .table th { background: #f9fafb; font-size: 11px; color: #374151; }
+    .footer { position: fixed; bottom: 12mm; left: 18mm; right: 18mm; font-size: 10px; color: #6b7280; }
+    .line { height: 1px; background: #e5e7eb; margin: 10px 0; }
+    .mono { font-family: Consolas, monospace; }
+    .pre { white-space: pre-wrap; line-height: 1.35; }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div>
+      <div class="brand">{{ brand.name }}</div>
+      <div class="muted">{{ brand.website }} • {{ brand.email }} • {{ brand.phone }}</div>
+    </div>
+    <div style="text-align:right">
+      <div class="badge">{{ offer.number }}</div>
+      <div class="muted" style="margin-top:6px;">Data: {{ today|date:"Y-m-d" }}</div>
+      <div class="muted">Status: {{ offer.get_status_display }}</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h1>{{ offer.title }}</h1>
+    <div class="line"></div>
+    <div class="row">
+      <div class="col">
+        <h2>Client</h2>
+        <div><strong>{{ offer.customer_company }}</strong></div>
+        {% if offer.customer_contact %}<div class="muted">{{ offer.customer_contact }}</div>{% endif %}
+        {% if offer.customer_email %}<div class="muted">{{ offer.customer_email }}</div>{% endif %}
+      </div>
+      <div class="col">
+        <h2>Referință</h2>
+        {% if offer.rfq %}
+          <div>RFQ: <span class="mono">#{{ offer.rfq.id }}</span></div>
+          <div class="muted">Creat: {{ offer.rfq.created_at|date:"Y-m-d H:i" }}</div>
+        {% else %}
+          <div class="muted">-</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Scope / Descriere</h2>
+    <div class="pre">{{ offer.scope|default:"-" }}</div>
+  </div>
+
+  <div class="card">
+    <h2>Presupuneri</h2>
+    <div class="pre">{{ offer.assumptions|default:"-" }}</div>
+  </div>
+
+  <div class="card">
+    <h2>Termeni comerciali</h2>
+    <table class="table">
+      <thead>
+        <tr>
+          <th style="width:30%;">Element</th>
+          <th>Valoare</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Timeline</td>
+          <td>{{ offer.timeline|default:"-" }}</td>
+        </tr>
+        <tr>
+          <td>Garanție</td>
+          <td>{{ offer.warranty|default:"-" }}</td>
+        </tr>
+        <tr>
+          <td>Termeni de plată</td>
+          <td>{{ offer.payment_terms|default:"-" }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Semnături</h2>
+    <div class="row">
+      <div class="col">
+        <div class="muted">Furnizor</div>
+        <div style="margin-top:30px;">________________________</div>
+        <div class="muted">{{ brand.name }}</div>
+      </div>
+      <div class="col">
+        <div class="muted">Client</div>
+        <div style="margin-top:30px;">________________________</div>
+        <div class="muted">{{ offer.customer_company }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Document generat automat din Anveg Platform • {{ brand.website }} • {{ today|date:"Y-m-d H:i" }}
+  </div>
+
+</body>
+</html>
